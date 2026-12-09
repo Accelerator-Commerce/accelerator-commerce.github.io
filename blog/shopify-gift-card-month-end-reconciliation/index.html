@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6FTVWGQBT4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-6FTVWGQBT4');</script>
+    <title>Gift Card Liability at Month-End: How to Actually Reconcile Shopify Balances — Accelerator Commerce</title>
+    <meta name="description"
+        content="Merchants are still reconciling Shopify gift card liability by spreadsheet at month-end. Here's what to actually check, what Shopify's own export does and doesn't give you, and where bulk-export tools help.">
+    <link rel="canonical"
+        href="https://www.acceleratorcommerce.com/blog/shopify-gift-card-month-end-reconciliation/">
+    <meta property="og:title"
+        content="Gift Card Liability at Month-End: How to Actually Reconcile Shopify Balances — Accelerator Commerce">
+    <meta property="og:description"
+        content="Merchants are still reconciling Shopify gift card liability by spreadsheet at month-end. Here's what to actually check, what Shopify's own export does and doesn't give you, and where bulk-export tools help.">
+    <meta property="og:type" content="article">
+<meta property="og:image" content="https://www.acceleratorcommerce.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.acceleratorcommerce.com/assets/og-image.png">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <script
+        type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Accelerator Commerce", "url": "https://www.acceleratorcommerce.com/", "description": "Accelerator Commerce builds and supports Shopify apps."}</script>
+</head>
+
+<body>
+    <header>
+        <div class="wrap nav"><a class="brand" href="../">Accelerator Commerce</a>
+            <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><nav class="navlinks" id="navlinks"><a href="/apps/">Apps</a><a href="/docs/">Docs</a><a href="/blog/">Blog</a><a href="/support.html">Support</a></nav>
+        </div>
+    </header>
+    <main>
+        <div class="wrap">
+            <section class="pagehero">
+                <div class="breadcrumbs"><a href="/blog/">Blog</a> / Gift Card Liability at Month-End</div>
+                <div class="eyebrow">Gift Check Pro · 2026</div>
+            </section>
+            <article class="article">
+                <h1>Gift Card Liability at Month-End: How to Actually Reconcile Shopify Gift Card Balances</h1>
+                <div class="answer"><strong>Short answer:</strong> Reconciling gift card liability at month-end
+                    means confirming that the total dollar value of gift cards still outstanding in your books
+                    matches what Shopify (and any gift-card app you run) actually shows as unredeemed. A lot of
+                    merchants are still doing this by hand with a spreadsheet, because Shopify's own export wasn't
+                    built as an accounting reconciliation tool — it's a transaction list you have to turn into one
+                    yourself.</div>
+                <h2>Why gift cards show up as an open item every month</h2>
+                <p>A gift card sale isn't closed the moment it happens, accounting-wise. The money you collected sits
+                    on your books as a liability — an obligation to deliver merchandise later — until the card is
+                    actually redeemed, partially or in full. That means every gift card with a balance left on it is
+                    technically still an open item every single month, right up until it's fully spent, legally
+                    expires, or gets written off as breakage. Multiply that across however many cards you've sold
+                    over the life of your store, and "how much do we actually still owe in outstanding gift cards"
+                    becomes a real number someone has to check, not something that resolves itself.</p>
+                <h2>What merchants are actually running into right now</h2>
+                <p>This isn't a hypothetical. A currently active 2026 Shopify Community thread on handling month-end
+                    financial close shows merchants discussing exactly this: gift cards as a liability that only
+                    becomes revenue on redemption, and more than one admitting they still fall back on a manual
+                    spreadsheet to verify gift card totals against what Shopify's own exports show. That's a
+                    specific, present-day pain point — not an old thread, and not a hypothetical workflow problem.</p>
+                <h2>What Shopify's own export actually gives you</h2>
+                <p>Shopify lets you export your gift card list as a CSV, filterable by date range, from the admin.
+                    That's a real starting point — it gives you the raw transaction data — but it's a list, not a
+                    reconciliation. It doesn't total outstanding balances for you, doesn't separate "issued this
+                    month" from "redeemed this month" automatically, and doesn't flag a card whose balance looks
+                    wrong. Turning that export into an actual month-end number is still manual work unless you build
+                    your own spreadsheet formulas around it or bring in a tool built for the job.</p>
+                <h2>Where bulk-export and audit tools fit — and where they can go wrong</h2>
+                <p>Apps like GiftFix and BatchCard exist specifically to make bulk gift card export and search less
+                    painful than Shopify's native admin screens. That helps with the data-gathering half of the
+                    problem. But the accuracy of whatever balance a tool reports is the whole game here — one
+                    Shopify App Store review for a competing gift-card app put it bluntly: balances "aren't recorded
+                    correctly, making accounting very difficult." A reconciliation built on a wrong number is worse
+                    than no reconciliation at all, because it looks trustworthy without being accurate.</p>
+                <h2>A basic month-end reconciliation checklist</h2>
+                <ol>
+                    <li><strong>Pull the period's gift card activity.</strong> Export cards issued and redeemed
+                        during the month from Shopify's admin, filtered to your close date range.</li>
+                    <li><strong>Total the outstanding balance.</strong> Add up what's still unredeemed across every
+                        active card — this is the number your liability account should match.</li>
+                    <li><strong>Compare it to your books.</strong> Check that figure against your unredeemed gift
+                        card liability account balance. A mismatch usually traces back to a miscoded transaction, a
+                        card that was manually adjusted outside the normal flow, or a sync gap if you're running a
+                        separate gift-card app.</li>
+                    <li><strong>Flag anything stale.</strong> Cards with no activity in a long time are candidates
+                        for your breakage estimate, not something to just leave sitting unexamined indefinitely.</li>
+                    <li><strong>Document the gap, if there is one.</strong> If the numbers don't match, note the
+                        difference and the suspected cause rather than overwriting one number to match the other —
+                        you want a trail your accountant can follow next month too.</li>
+                </ol>
+                <h2>How this is different from breakage accounting and the 1099-K question</h2>
+                <p>It's worth being precise about which problem this is. This article is about the mechanical
+                    process of confirming your books match what's actually outstanding, every month. It's a
+                    different question from <a href="/blog/shopify-gift-card-breakage-accounting/">how to recognize
+                        breakage — the portion of gift card value that's reasonably estimated to never be
+                        redeemed — as income over time</a>, and a different question again from <a
+                        href="/blog/shopify-gift-card-1099-k-double-counted/">whether gift card redemptions are
+                        getting counted twice in your 1099-K gross payment volume</a>. All three involve the same
+                    underlying unredeemed dollars, but reconciliation, breakage, and 1099-K reporting are three
+                    separate things your books can get right or wrong independently of each other. A clean
+                    month-end reconciliation is actually the foundation the other two depend on — you can't estimate
+                    breakage accurately, or sanity-check a 1099-K discrepancy, if you don't already trust your
+                    outstanding-balance number.</p>
+                <h2>Where Gift Check Pro fits</h2>
+                <p>A month-end reconciliation is only as good as the balance data feeding it. Gift Check Pro gives
+                    customers and staff a real-time, accurate balance lookup on every card, which means the number
+                    you're reconciling against during close is the same number a shopper or staff member would see
+                    right now — not a stale or miscounted figure from a sync that fell behind. It doesn't replace
+                    your bookkeeping process, but it removes "is this balance even right" as a variable before you
+                    start reconciling.</p>
+                <h2>Frequently asked questions</h2>
+                <h3>Does Shopify automatically reconcile gift card liability for me?</h3>
+                <p>No. Shopify tracks each gift card's balance and transaction history and lets you export that data,
+                    but matching the total outstanding balance against your own liability account is a manual
+                    bookkeeping step, not something Shopify's admin does for you automatically.</p>
+                <h3>How often should I reconcile gift card balances?</h3>
+                <p>Monthly, as part of your normal close, is the common cadence — frequent enough to catch a sync
+                    issue or a miscoded transaction before it compounds across several periods, without turning it
+                    into a daily task.</p>
+                <h3>What usually causes a mismatch between Shopify and my books?</h3>
+                <p>The most common causes are a gift card transaction coded to the wrong account at the point of
+                    sale, a manual balance adjustment made outside the normal checkout flow, or — if you're running
+                    a separate gift-card app alongside Shopify's native cards — a sync delay between the two
+                    systems.</p>
+                <section class="section">
+                    <div class="band">
+                        <h2>Need a Shopify app?</h2>
+                        <p>Explore Accelerator Commerce apps or browse the documentation.</p>
+                        <div class="actions"><a class="btn" href="/apps/">Explore apps</a><a class="btn secondary"
+                                href="/docs/">Documentation</a></div>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+    <footer>
+        <div class="wrap footerrow">
+            <div>© 2019–2026 Accelerator Commerce</div>
+            <div class="footerlinks"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div>
+        </div>
+    </footer>
+</body>
+
+</html>
