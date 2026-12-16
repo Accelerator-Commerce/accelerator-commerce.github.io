@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6FTVWGQBT4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-6FTVWGQBT4');</script>
+    <title>Does Your Shopify Voice App Check Consent Before Cloning a Voice? — Accelerator Commerce</title>
+    <meta name="description"
+        content="A Consumer Reports test found four major voice-cloning engines have no technical check for speaker consent — and several Shopify voice apps are built directly on them. What that means for app choice.">
+    <link rel="canonical"
+        href="https://www.acceleratorcommerce.com/blog/shopify-ai-voice-cloning-consent-tts-apps/">
+    <meta property="og:title"
+        content="Does Your Shopify Voice App Check Consent Before Cloning a Voice? — Accelerator Commerce">
+    <meta property="og:description"
+        content="A Consumer Reports test found four major voice-cloning engines have no technical check for speaker consent — and several Shopify voice apps are built directly on them. What that means for app choice.">
+    <meta property="og:type" content="article">
+<meta property="og:image" content="https://www.acceleratorcommerce.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.acceleratorcommerce.com/assets/og-image.png">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <script
+        type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Accelerator Commerce", "url": "https://www.acceleratorcommerce.com/", "description": "Accelerator Commerce builds and supports Shopify apps."}</script>
+</head>
+
+<body>
+    <header>
+        <div class="wrap nav"><a class="brand" href="../">Accelerator Commerce</a>
+            <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><nav class="navlinks" id="navlinks"><a href="/apps/">Apps</a><a href="/docs/">Docs</a><a href="/blog/">Blog</a><a href="/support.html">Support</a></nav>
+        </div>
+    </header>
+    <main>
+        <div class="wrap">
+            <section class="pagehero">
+                <div class="breadcrumbs"><a href="/blog/">Blog</a> / Does Your Shopify Voice App Check Consent
+                    Before Cloning a Voice?</div>
+                <div class="eyebrow">Listen Now · 2026</div>
+            </section>
+            <article class="article">
+                <h1>Does Your Shopify Voice App Check Consent Before Cloning a Voice?</h1>
+                <div class="answer"><strong>Short answer:</strong> If a voice app you're using clones or
+                    synthesizes a specific person's voice, it's worth finding out whether the underlying engine
+                    actually verifies the speaker consented. A 2026 Consumer Reports test of four major
+                    voice-cloning engines found none of them do — and several Shopify store audio apps are built
+                    directly on top of those same engines.</div>
+                <h2>What Consumer Reports actually found</h2>
+                <p>Consumer Reports tested a set of leading voice-cloning engines and found that
+                    <strong>ElevenLabs, Speechify, PlayAI, and Lovo</strong> have no technical mechanism to confirm
+                    the person whose voice is being cloned actually agreed to it. Anyone with a short audio sample
+                    can generate a clone of someone else's voice through these tools, with nothing built in to stop
+                    them. Two other engines in the same test, Descript and Resemble AI, made misuse harder to pull
+                    off — though testers still found workarounds even there. The gap isn't theoretical: it's a
+                    documented property of some of the most widely used voice-AI engines on the market today.</p>
+                <h2>Why this matters for a Shopify store, specifically</h2>
+                <p>This isn't just a general AI-ethics story — it has a direct line into app choice for merchants.
+                    Several Shopify audio and voice apps market themselves by naming the exact engines behind them:
+                    <strong>Vocify</strong> advertises that it integrates "ElevenLabs' advanced voice technology,"
+                    and <strong>Speakify</strong> markets "AI descriptions &amp; ElevenLabs voiceovers" as a core
+                    feature. If the underlying engine has no consent check, that gap doesn't stay contained to the
+                    engine — it flows straight through into whatever a merchant builds on top of it, including any
+                    feature that lets a store clone or mimic a specific voice for product narration, ads, or
+                    customer-facing audio.</p>
+                <h2>Shopify's own warning makes the stakes concrete</h2>
+                <p>Shopify's own merchant help documentation is blunt about where responsibility sits once a store
+                    connects a third-party AI tool: Shopify "no longer controls how that tool uses, keeps, or
+                    processes" store and customer data (see
+                    <a href="https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/considerations"
+                        target="_blank" rel="noopener">Considerations for using third-party AI tools with your
+                        Shopify store</a>). Pair that with a voice-cloning engine that can't verify consent, and the
+                    merchant — not the app vendor, not Shopify — is the one left holding the risk if a cloned voice
+                    turns out to belong to someone who never agreed to it.</p>
+                <h2>Narration vs. cloning — a distinction worth knowing</h2>
+                <p>Not every audio or text-to-speech app on Shopify works the same way, and the consent gap only
+                    applies to one category. <strong>Voice cloning</strong> generates a synthetic copy of a
+                    specific, identifiable person's voice from a short sample — that's the category with no
+                    built-in consent check in several leading engines. <strong>Reading existing content aloud with
+                    a licensed, pre-cleared stock voice</strong> — the model Listen Now! uses for blog and product
+                    copy — never touches a real person's voice at all, so there's no clone and no consent question
+                    to answer in the first place. If you're evaluating a voice or audio app, it's worth asking
+                    plainly which category it falls into before you assume "AI voice" means the same risk profile
+                    across every app.</p>
+                <h2>Questions worth asking any voice app before you install it</h2>
+                <ul>
+                    <li>Does the app clone a specific person's voice from a sample, or read content aloud with a
+                        standard, licensed voice?</li>
+                    <li>If it clones voices, which engine is it built on — and does that engine publicly address
+                        how it verifies consent?</li>
+                    <li>Who is responsible if a cloned voice turns out to be used without the original speaker's
+                        permission — the app vendor, the underlying engine, or the merchant who installed it?</li>
+                </ul>
+                <h2>Where Listen Now! fits</h2>
+                <p>Listen Now! reads your existing blog posts and product copy aloud using licensed stock voices —
+                    it doesn't clone anyone's voice, your own or a customer's, so the consent question this article
+                    raises simply doesn't apply to how it works. That's not a feature add-on; it's a structural
+                    difference in what kind of voice technology the app is built on in the first place.</p>
+                <h2>Frequently asked questions</h2>
+                <h3>Is voice cloning illegal on Shopify?</h3>
+                <p>Shopify doesn't have a platform-wide rule against voice-cloning apps specifically, but using a
+                    cloned voice without the speaker's consent can expose a merchant to real legal and reputational
+                    risk depending on jurisdiction and use case — publicity-rights and right-of-likeness laws vary,
+                    and several are tightening specifically around AI voice clones.</p>
+                <h3>Does "AI voice" always mean voice cloning?</h3>
+                <p>No. A lot of Shopify audio apps marketed as "AI voice" are actually text-to-speech tools reading
+                    content aloud with a licensed synthetic voice that was never modeled on a specific real person
+                    — a materially different thing from cloning an identifiable individual's voice from a sample.</p>
+                <h3>Can a merchant verify an engine's consent process themselves?</h3>
+                <p>Not easily. Consumer Reports' test is one of the only independent checks of this kind currently
+                    public, and it found the check simply isn't there for several major engines — so the safer
+                    default for now is treating any voice-cloning feature as unverified rather than assuming consent
+                    is handled upstream.</p>
+                <section class="section">
+                    <div class="band">
+                        <h2>Need a Shopify app?</h2>
+                        <p>Explore Accelerator Commerce apps or browse the documentation.</p>
+                        <div class="actions"><a class="btn" href="/apps/">Explore apps</a><a class="btn secondary"
+                                href="/docs/">Documentation</a></div>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+    <footer>
+        <div class="wrap footerrow">
+            <div>© 2019–2026 Accelerator Commerce</div>
+            <div class="footerlinks"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div>
+        </div>
+    </footer>
+</body>
+
+</html>
