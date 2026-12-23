@@ -177,11 +177,10 @@ small,b{font: bold 13px/1.5 monospace;letter-spacing:.06em;text-transform:upperc
 .cta{display:inline-flex;align-items:center;gap:32px;background:#19181b;color:white;padding:15px 23px;border-radius:8px;font-weight:bold;margin:26px 0 10px}
 .cta:hover{background:#57309a}
 .cta span{font-size:22px;line-height:1}
-aside{border-radius:22px;background:#18171b;color:white;position:relative;overflow:hidden;padding:36px;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:445px}
-aside:before{content:"";position:absolute;inset:-10% 5% -10% 73%;transform:skew(-20deg);background:var(--fire);z-index:-1}
-aside strong{font-size:clamp(72px,8vw,112px);line-height:1;letter-spacing:-.08em}
-aside em{font-size:24px;letter-spacing:-1px;font-style:normal}
-aside div{background:#18171b;width:fit-content;padding:10px;border-radius:10px;margin-left:-10px}
+.portrait{display:block;width:100%;height:auto;border-radius:22px}
+.rate{margin-top:22px;display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;color:#19181b}
+.rate strong{font-size:32px;letter-spacing:-1.5px}
+.rate span{font-size:15px}
 section{padding:72px 0;border-top:1px solid #ccc8bf}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:36px 7%}
 article{border-top:1px solid #ccc8bf;padding-top:24px}
@@ -192,7 +191,7 @@ article p{margin-top:12px}
 .dark .cta:hover{background:#ffc098}
 .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 footer{border-top:1px solid #ccc8bf}
-@media(max-width:800px){.hero,.apps,.grid{grid-template-columns:1fr;gap:32px}aside{min-height:260px;padding:24px}header,nav,footer{gap:16px}section{padding:48px 0}nav{font-size:14px}h1{font-size:clamp(32px,10vw,68px)}}
+@media(max-width:800px){.hero,.apps,.grid{grid-template-columns:1fr;gap:32px}.portrait{max-width:440px;margin:auto}header,nav,footer{gap:16px}section{padding:48px 0}nav{font-size:14px}h1{font-size:clamp(32px,10vw,68px)}}
 </style>
 </head>
 <body>
@@ -206,13 +205,11 @@ footer{border-top:1px solid #ccc8bf}
 <b>Shopify &amp; Shopify Plus development</b>
 <h1>Senior engineering.<br>Small agency.</h1>
 <p>At Accelerator Commerce, I build faster Shopify storefronts, custom apps, and integrations. You work directly with me from the first email through launch.</p>
-<a class="cta" href="mailto:help@acceleratorcommerce.com?subject=Shopify%20project%20inquiry&body=Store%20URL%3A%20%0AProject%20goal%3A%20%0ATimeline%3A%20">Contact us today <span aria-hidden="true">↗</span></a>
+<p class="rate"><strong>$150/hr</strong><span>US-based · Accepting new clients for 2027</span></p>
+<a class="cta" href="mailto:help@acceleratorcommerce.com?subject=Shopify%20project%20inquiry&amp;body=Store%20URL%3A%20%0AProject%20goal%3A%20%0ATimeline%3A%20">Contact us today <span aria-hidden="true">↗</span></a>
 <p>I’ll get back to you within 24 hours.</p>
 </div>
-<aside aria-label="Rate and availability">
-<div><small>Based in the US</small></div>
-<div><strong>$150<em> / hour</em></strong><br>Accepting new clients for 2027</div>
-</aside>
+<img class="portrait" src="/assets/founder.jpg" width="864" height="1080" fetchpriority="high" alt="Accelerator Commerce founder holding his black dog">
 </div>
 <section class="wrap" id="services">
 <b>Shopify development services</b>
@@ -228,7 +225,7 @@ footer{border-top:1px solid #ccc8bf}
 <div class="wrap row"><div><b>Work with Accelerator Commerce</b>
 <h2>Growing.<br>Not getting bigger.</h2>
 <p>I take on a few clients at a time so I can stay hands-on. Send me your store URL, what you want to change, and when you need it. I’ll reply within 24 hours with a next step.</p></div>
-<div><a class="cta" href="mailto:help@acceleratorcommerce.com?subject=Shopify%20project%20inquiry&body=Store%20URL%3A%20%0AProject%20goal%3A%20%0ATimeline%3A%20">Contact us today <span aria-hidden="true">↗</span></a><p><a href="mailto:help@acceleratorcommerce.com">help@acceleratorcommerce.com</a></p></div></div>
+<div><a class="cta" href="mailto:help@acceleratorcommerce.com?subject=Shopify%20project%20inquiry&amp;body=Store%20URL%3A%20%0AProject%20goal%3A%20%0ATimeline%3A%20">Contact us today <span aria-hidden="true">↗</span></a><p><a href="mailto:help@acceleratorcommerce.com">help@acceleratorcommerce.com</a></p></div></div>
 </section>
 <section class="wrap">
 <b>Built and supported by Accelerator Commerce</b>
