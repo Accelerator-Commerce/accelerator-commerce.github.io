@@ -220,6 +220,16 @@ article p{margin-top:12px}
 .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 footer{border-top:1px solid #ccc8bf}
 @media(max-width:800px){.hero,.apps,.grid{grid-template-columns:1fr;gap:32px}.portrait{max-width:440px;margin:auto}header,nav,footer{gap:16px}section{padding:48px 0}nav{font-size:14px}h1{font-size:clamp(32px,10vw,68px)}}
+
+.project-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:26px 0 12px}
+.project-actions .cta{margin:0;justify-content:center;text-align:center;border:1px solid #19181b}
+.project-actions .secondary{background:transparent;color:#19181b}
+.project-actions .secondary:hover{background:#ede9e2}
+#services article{position:relative}
+#services article a{text-decoration:none}
+#services article a::after{content:"";position:absolute;inset:0}
+#services article:is(:hover,:focus-within) h3{color:#57309a;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:560px){.project-actions{flex-direction:column;align-items:stretch}.project-actions strong{text-align:center;font-size:15px}}
 </style>
 <link rel="stylesheet" href="/assets/ac-header.css">
 <script defer src="/assets/ac-hiring.js"></script>
@@ -237,7 +247,7 @@ footer{border-top:1px solid #ccc8bf}
 <h1>Senior engineering.<br>Small agency.</h1>
 <p>I’m <a href="/chris-hantis/">Chris Hantis</a>, founder of Accelerator Commerce in Mount Laurel, NJ. I help brands and agencies build faster Shopify storefronts, custom apps, and integrations. You work directly with me from the first email through launch.</p>
 <p class="rate"><strong>$150/hr</strong><span>US-based · Accepting new clients for 2027</span></p>
-<a class="cta" href="/hire-shopify-developer/#inquiry">Start a project ↗</a> &nbsp; <a href="/shopify-agency-partner/">Agency partnerships</a>
+<div class="project-actions"><a class="cta" href="/hire-shopify-developer/#inquiry">Start a project ↗</a><a class="cta secondary" href="/shopify-agency-partner/">Agency partnerships</a></div>
 <p>I’ll get back to you within 24 hours.</p>
 </div>
 <img class="portrait" src="/assets/founder.jpg" width="864" height="1080" fetchpriority="high" alt="Chris Hantis holding his black dog">
@@ -246,17 +256,18 @@ footer{border-top:1px solid #ccc8bf}
 <b>Shopify development services</b>
 <h2>What’s slowing you down?</h2>
 <div class="grid">
-<article><h3>Shopify &amp; Shopify Plus</h3><p>Launch a new storefront, rebuild a product page, or fix a theme that breaks every time your team runs a promotion.</p></article>
-<article><h3>Custom apps &amp; integrations</h3><p>Connect Shopify to your warehouse, ERP, or subscription platform so your team can stop reconciling orders by hand.</p></article>
-<article><h3>AI &amp; workflow automation</h3><p>Turn supplier files into draft product listings, flag missing details, and let your team approve changes before they go live.</p></article>
-<article><h3>Storefront performance</h3><p>Find the scripts, images, and theme code slowing down mobile shopping. Fix the bottlenecks and measure the difference.</p></article>
+<article><h3><a href="/shopify-plus-development/">Shopify &amp; Shopify Plus ↗</a></h3><p>Launch a new storefront, rebuild a product page, or fix a theme that breaks every time your team runs a promotion.</p></article>
+<article><h3><a href="/shopify-app-development/">Custom apps &amp; integrations ↗</a></h3><p>Connect Shopify to your warehouse, ERP, or subscription platform so your team can stop reconciling orders by hand.</p></article>
+<article><h3><a href="/shopify-app-development/#automation">AI &amp; workflow automation ↗</a></h3><p>Turn supplier files into draft product listings, flag missing details, and let your team approve changes before they go live.</p></article>
+<article><h3><a href="/shopify-speed-optimization/">Storefront performance ↗</a></h3><p>Find the scripts, images, and theme code slowing down mobile shopping. Fix the bottlenecks and measure the difference.</p></article>
 </div>
+<div class="project-actions"><a class="cta" href="/hire-shopify-developer/#inquiry">Start a project ↗</a><strong>$150/hr · Reply within 24 hours</strong></div>
 </section>
 <section class="wrap"><b>Work with me</b><h2>Choose your starting point</h2><div class="grid"><article><h3>For brands</h3><ul><li><a href="/shopify-plus-development/">Shopify Plus development</a></li><li><a href="/shopify-app-development/">Custom Shopify app development</a></li><li><a href="/shopify-speed-optimization/">Shopify speed optimization</a></li><li><a href="/shopify-migrations/">Shopify and Shopify Plus migrations</a></li><li><a href="/shopify-developer-new-jersey/">Shopify developer in New Jersey</a></li></ul></article><article><h3>For agencies</h3><p>Bring me into a client project or keep me behind the scenes. Send your brief and the hours you need.</p><ul><li><a href="/shopify-agency-partner/">Shopify development for agencies</a></li><li><a href="/white-label-shopify-development/">White-label Shopify development</a></li></ul></article></div></section><section class="wrap"><h2>Hiring FAQ</h2><div class="grid"><article><h3>Can I hire you for an hour?</h3><p>Yes. Ask for a focused assessment at $150 USD. See <a href="/shopify-developer-hourly/">Hourly Shopify development</a> for budget examples.</p></article><article><h3>How quickly can we start?</h3><p>I reply within 24 hours. We’ll confirm availability, scope and cost before work begins.</p></article></div></section><section class="dark" id="contact">
 <div class="wrap row"><div><b>Work with Accelerator Commerce</b>
 <h2>Tell me what you need.</h2>
 <p>I take on a few clients at a time so I can stay hands-on. Send me your store URL, what you want to change, and when you need it. I’ll reply within 24 hours with a next step.</p></div>
-<div><a data-inquiry class="cta" href="mailto:help@acceleratorcommerce.com?subject=Shopify%20project&amp;body=Store%20or%20agency%20URL%3A%20%0AWhat%20I%20need%3A%20%0ATarget%20date%3A%20%0ABudget%20or%20hours%3A%20">Email Chris about a project ↗</a><p><a href="mailto:help@acceleratorcommerce.com">help@acceleratorcommerce.com</a></p></div></div>
+<div><a class="cta" href="/hire-shopify-developer/#inquiry">Start a project ↗</a><p><a href="mailto:help@acceleratorcommerce.com">help@acceleratorcommerce.com</a></p></div></div>
 </section>
 <section class="wrap">
 <b>Built and supported by Accelerator Commerce</b>
