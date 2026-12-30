@@ -5,7 +5,11 @@
       document.documentElement.style.setProperty('--ac-offset', (head.offsetHeight + 12) + 'px');
     }).observe(head);
   }
-  if (/^\/(shopify-agency-partner|white-label-shopify-development)\/$/.test(location.pathname)) {
+  if (document.getElementById('inquiry')) {
+    // Preserve the query string and any work already entered in the form.
+    const hire = head?.querySelector('.ac-hire');
+    if (hire) hire.href = '#inquiry';
+  } else if (/^\/(shopify-agency-partner|white-label-shopify-development)\/$/.test(location.pathname)) {
     const hire = head?.querySelector('.ac-hire');
     if (hire) hire.href = '/hire-shopify-developer/?client=agency#inquiry';
   }
