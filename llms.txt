@@ -1,8 +1,19 @@
 # Accelerator Commerce
 
-> Accelerator Commerce builds and supports Shopify apps: Listen Now! (an audio player and text-to-speech for storefronts and blogs), Gift Check Pro (gift card balance checking on POS and storefronts) and Fresh Cal (an event calendar). This site hosts the apps' product pages, documentation and how-to articles.
+> Chris Hantis, founder and senior full-stack engineer in Mount Laurel, New Jersey, has 14+ years in ecommerce. He works directly with US brands and agencies on Shopify and Shopify Plus at $150 USD/hour. Email help@acceleratorcommerce.com with a project goal and deadline for a reply within 24 hours. Start dates require agreement.
 
-Listen Now! documentation is complete and current, including answers to common questions about adding audio to a Shopify store. Gift Check Pro and Fresh Cal documentation is still being written. All three apps are sold through the Shopify App Store.
+## Hiring and services
+
+- [Hire a senior Shopify developer](https://acceleratorcommerce.com/hire-shopify-developer/)
+- [Hourly Shopify development](https://acceleratorcommerce.com/shopify-developer-hourly/)
+- [Shopify development for agencies](https://acceleratorcommerce.com/shopify-agency-partner/)
+- [White-label Shopify development](https://acceleratorcommerce.com/white-label-shopify-development/)
+- [Shopify Plus development](https://acceleratorcommerce.com/shopify-plus-development/)
+- [Custom Shopify app development](https://acceleratorcommerce.com/shopify-app-development/)
+- [Shopify speed optimization](https://acceleratorcommerce.com/shopify-speed-optimization/)
+- [Shopify and Shopify Plus migrations](https://acceleratorcommerce.com/shopify-migrations/)
+- [Shopify developer in New Jersey](https://acceleratorcommerce.com/shopify-developer-new-jersey/)
+- [Chris Hantis](https://acceleratorcommerce.com/chris-hantis/)
 
 ## Apps
 
