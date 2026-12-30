@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6FTVWGQBT4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-6FTVWGQBT4');</script>
+    <title>Why Shopify POS "Refund to Gift Card" Disappears on iPad (and What to Do About It) — Accelerator Commerce</title>
+    <meta name="description"
+        content="Merchants report the Refund to Gift Card option showing on iPhone but missing on iPad, with no reliable fix. What's actually going on, and how to work around it.">
+    <link rel="canonical"
+        href="https://www.acceleratorcommerce.com/blog/shopify-refund-to-gift-card-ipad-pos-bug/">
+    <meta property="og:title"
+        content="Why Shopify POS &quot;Refund to Gift Card&quot; Disappears on iPad (and What to Do About It) — Accelerator Commerce">
+    <meta property="og:description"
+        content="Merchants report the Refund to Gift Card option showing on iPhone but missing on iPad, with no reliable fix. What's actually going on, and how to work around it.">
+    <meta property="og:type" content="article">
+<meta property="og:image" content="https://www.acceleratorcommerce.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.acceleratorcommerce.com/assets/og-image.png">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <script
+        type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Accelerator Commerce", "url": "https://www.acceleratorcommerce.com/", "description": "Accelerator Commerce builds and supports Shopify apps."}</script>
+</head>
+
+<body>
+    <header>
+        <div class="wrap nav"><a class="brand" href="../">Accelerator Commerce</a>
+            <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><nav class="navlinks" id="navlinks"><a href="/apps/">Apps</a><a href="/docs/">Docs</a><a href="/blog/">Blog</a><a href="/support.html">Support</a></nav>
+        </div>
+    </header>
+    <main>
+        <div class="wrap">
+            <section class="pagehero">
+                <div class="breadcrumbs"><a href="/blog/">Blog</a> / Refund to Gift Card Missing on iPad POS</div>
+                <div class="eyebrow">Gift Check Pro · 2026</div>
+            </section>
+            <article class="article">
+                <h1>Why Shopify POS "Refund to Gift Card" Disappears on iPad (and What to Do About It)</h1>
+                <div class="answer"><strong>Short answer:</strong> Multiple merchants report the "Refund to Gift
+                    Card" option showing up on Shopify POS for iPhone but missing entirely on the iPad app, with
+                    reinstalling the app not reliably fixing it. At least one merchant says Shopify support
+                    confirmed it as a known bug that hasn't been broadly communicated. Until it's fixed, there are
+                    working-but-imperfect ways to issue the refund anyway.</div>
+                <h2>What merchants are reporting</h2>
+                <p>A Shopify Community thread titled <a
+                        href="https://community.shopify.com/t/cant-refund-to-gift-card-on-ipad-pos-app-why/198765/7"
+                        rel="nofollow">"Can't refund to gift card on iPad POS app, why?"</a> describes a consistent
+                    pattern: the option to refund a return onto a gift card instead of the original payment method
+                    is present and working on an iPhone running Shopify POS, but absent from the same account's
+                    iPad app. Merchants who've hit this say reinstalling the app doesn't reliably bring the option
+                    back, which rules out the usual first troubleshooting step. One reply in the thread states that
+                    Shopify support acknowledged this as a known issue — but one that hasn't been broadly
+                    communicated to merchants running iPads at the register.</p>
+                <h2>Why this matters beyond the inconvenience</h2>
+                <p>A missing refund-to-gift-card option isn't just a UI annoyance. A staff member working an iPad
+                    register during a return either has to default to refunding the original payment method (which
+                    may not be what the customer or your return policy wants) or has to improvise — switching to a
+                    staff iPhone mid-transaction, or processing the refund differently than intended. Neither is a
+                    good position to put a staff member in during a live return, especially during a busy period.
+                    This is a different failure mode than the general refund-defaulting confusion we cover in our
+                    <a href="/blog/shopify-refund-to-gift-card-default-setting/">guide to Shopify's refund-to-gift-card
+                        default setting</a> — that post covers merchants forgetting (or being unable) to switch the
+                    refund destination; this is about the option not being there to switch to in the first place,
+                    specifically on iPad.</p>
+                <h2>What to actually do about it</h2>
+                <ul>
+                    <li><strong>Confirm it's the same bug before troubleshooting further.</strong> Check whether the
+                        option appears on an iPhone or a different iPad on the same Shopify account. If it shows up
+                        on one device type and not another, you're almost certainly hitting this known issue rather
+                        than a settings or permissions problem specific to your store.</li>
+                    <li><strong>Use a phone for gift-card refunds in the meantime.</strong> If any staff iPhone is
+                        available, routing specifically gift-card refunds through it avoids the missing option
+                        entirely until Shopify ships a fix.</li>
+                    <li><strong>Issue the refund manually as a workaround.</strong> Refund to the original payment
+                        method as usual, then separately issue a new gift card for the refunded amount from Shopify
+                        admin. It's an extra step, but it gets the customer the outcome they expected.</li>
+                    <li><strong>Report it to Shopify support directly, even if you've seen this thread.</strong>
+                        The more merchants that flag an "acknowledged but uncommunicated" bug through official
+                        support channels, the more visible the priority to actually ship a fix becomes.</li>
+                    <li><strong>Watch for app or OS updates that mention POS refund behavior.</strong> Because this
+                        looks like a platform-level bug rather than something store-specific, a fix is more likely
+                        to land as a Shopify POS app update than as anything configurable in your store's settings.</li>
+                </ul>
+                <h2>A related, separate limitation worth knowing</h2>
+                <p>Even once a refund lands on a gift card successfully, remember that Shopify has no way to
+                    manually adjust the resulting balance afterward — see our guide to <a
+                        href="/blog/shopify-gift-card-balance-adjustment-refund/">gift card balance adjustment and
+                        refund limitations</a> if the refunded amount itself turns out to need correcting.</p>
+                <h2>Frequently asked questions</h2>
+                <h3>Is this the same issue as Shopify defaulting refunds to the original payment method?</h3>
+                <p>No. That's a separate, already-covered limitation where the refund destination defaults to the
+                    original payment method with no setting to change the default. This is specifically about the
+                    refund-to-gift-card option being missing from the iPad POS interface entirely, even when a
+                    staff member wants to choose it.</p>
+                <h3>Does this affect Shopify POS Lite as well as POS Pro?</h3>
+                <p>The Community reports don't distinguish between POS Lite and POS Pro — the pattern described is
+                    tied to the device (iPad vs. iPhone), not a named plan tier. If you're on POS Pro and still
+                    seeing this, the device-based workaround above still applies.</p>
+                <h3>Will a dedicated gift card app fix this?</h3>
+                <p>Not directly — this bug lives in Shopify POS's own refund interface, before a gift card app like
+                    Gift Check Pro gets involved. What a dedicated app can help with is making sure the resulting
+                    balance, however the refund was issued, is easy for a customer to check afterward.</p>
+                <section class="section">
+                    <div class="band">
+                        <h2>Need a Shopify app?</h2>
+                        <p>Explore Accelerator Commerce apps or browse the documentation.</p>
+                        <div class="actions"><a class="btn" href="/apps/">Explore apps</a><a class="btn secondary"
+                                href="/docs/">Documentation</a></div>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+    <footer>
+        <div class="wrap footerrow">
+            <div>© 2019–2026 Accelerator Commerce</div>
+            <div class="footerlinks"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div>
+        </div>
+    </footer>
+</body>
+
+</html>

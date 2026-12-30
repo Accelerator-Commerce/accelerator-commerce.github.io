@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6FTVWGQBT4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-6FTVWGQBT4');</script>
+    <title>How to Lazy-Load Your Shopify Audio Player (So It Doesn't Tank Your Page Speed Score) — Accelerator Commerce</title>
+    <meta name="description"
+        content="A concrete, step-by-step way to stop an embedded audio player from loading before a shopper asks for it — the same fix merchants use for embedded video.">
+    <link rel="canonical"
+        href="https://www.acceleratorcommerce.com/blog/shopify-audio-player-lazy-loading/">
+    <meta property="og:title"
+        content="How to Lazy-Load Your Shopify Audio Player (So It Doesn't Tank Your Page Speed Score) — Accelerator Commerce">
+    <meta property="og:description"
+        content="A concrete, step-by-step way to stop an embedded audio player from loading before a shopper asks for it — the same fix merchants use for embedded video.">
+    <meta property="og:type" content="article">
+<meta property="og:image" content="https://www.acceleratorcommerce.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.acceleratorcommerce.com/assets/og-image.png">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <script
+        type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Accelerator Commerce", "url": "https://www.acceleratorcommerce.com/", "description": "Accelerator Commerce builds and supports Shopify apps."}</script>
+</head>
+
+<body>
+    <header>
+        <div class="wrap nav"><a class="brand" href="../">Accelerator Commerce</a>
+            <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><nav class="navlinks" id="navlinks"><a href="/apps/">Apps</a><a href="/docs/">Docs</a><a href="/blog/">Blog</a><a href="/support.html">Support</a></nav>
+        </div>
+    </header>
+    <main>
+        <div class="wrap">
+            <section class="pagehero">
+                <div class="breadcrumbs"><a href="/blog/">Blog</a> / Lazy-Loading a Shopify Audio Player</div>
+                <div class="eyebrow">Listen Now · 2026</div>
+            </section>
+            <article class="article">
+                <h1>How to Lazy-Load Your Shopify Audio Player (So It Doesn't Tank Your Page Speed Score)</h1>
+                <div class="answer"><strong>Short answer:</strong> Lazy-loading means an audio player's script and
+                    media file only start downloading once a shopper actually needs them — either because they
+                    scroll the player into view, or because they press play — instead of on every page load whether
+                    anyone listens or not. It's the same fix merchants already use for embedded video, applied to
+                    audio.</div>
+                <h2>Where this fix comes from</h2>
+                <p>A Shopify Community merchant asked how to <a
+                        href="https://community.shopify.com/t/anyone-know-how-i-can-optimize-a-soundcloud-player/52103"
+                        rel="nofollow">optimize an embedded SoundCloud player</a> that was dragging down page speed.
+                    The answer that came back was straightforward: treat it the same way you'd lazy-load an
+                    embedded YouTube video — don't let the browser start loading the player or its media until the
+                    shopper is actually going to use it. That's a concrete, actionable technique, and it applies
+                    just as directly to any embedded or app-provided audio player, not just SoundCloud widgets.</p>
+                <h2>Why this matters more than it sounds like it should</h2>
+                <p>Our general guide to <a href="/blog/shopify-audio-player-site-speed/">whether an audio player
+                        slows down your store</a> already flags "does it load on page load, or only on play" as one
+                    of the things to check before installing an app. This post is the other side of that same
+                    coin: if you've already got a player installed — whether it's a theme embed, an app block, or a
+                    raw embed code pasted into a template — here's exactly how to make it lazy-load, rather than
+                    just something to ask a vendor about before you buy.</p>
+                <h2>Two ways to lazy-load, depending on what you're trying to delay</h2>
+                <ol>
+                    <li><strong>Delay until the shopper presses play.</strong> Instead of embedding a live
+                        &lt;audio&gt; or &lt;iframe&gt; element with a real source URL on page load, render a
+                        lightweight placeholder (a static thumbnail or play button) with the real source stored in a
+                        data attribute. A small script swaps the placeholder for the real player element — and
+                        triggers its load — only on click. Nothing downloads until the shopper actually wants to
+                        listen.</li>
+                    <li><strong>Delay until the player scrolls into view.</strong> For a player you want ready to go
+                        the instant a shopper reaches it (rather than requiring an extra click first), use an
+                        <code>IntersectionObserver</code> to watch for the player's placeholder entering the
+                        viewport, then swap in the real element at that point instead of on initial page load. This
+                        still avoids loading the player on pages where a shopper never scrolls that far.</li>
+                </ol>
+                <h2>A basic click-to-load pattern</h2>
+                <p>In practice, this looks like: a placeholder element sits in the page with the player's real
+                    embed URL stored as <code>data-src</code> instead of a live <code>src</code> attribute. A short
+                    script listens for a click on that placeholder, reads the stored URL, creates the real audio
+                    element (or injects the real iframe) with that URL as its actual source, and replaces the
+                    placeholder with it. Until that click happens, the browser has nothing to fetch — no audio
+                    file, no embed script, no extra request on a page where the shopper never presses play.</p>
+                <h2>What this won't fix</h2>
+                <ul>
+                    <li><strong>A render-blocking script loaded in the document head.</strong> Lazy-loading the
+                        media itself doesn't help if the player's own setup script is still loaded synchronously
+                        before the page can paint — that script tag still needs <code>defer</code> or
+                        <code>async</code> regardless of when the media loads.</li>
+                    <li><strong>Layout shift.</strong> A placeholder that doesn't reserve the same space the real
+                        player will occupy can still cause the page to jump when the swap happens — give the
+                        placeholder explicit dimensions matching the final player.</li>
+                    <li><strong>A player loading sitewide when it's only used on one template.</strong> Lazy-loading
+                        delays when it loads; it doesn't stop it from loading on pages where the feature isn't even
+                        present. Check your theme's app-embed scope separately.</li>
+                </ul>
+                <p>For the full picture of what else to check — render-blocking scripts, sitewide loading, layout
+                    shift — see the complete checklist in our <a href="/blog/shopify-audio-player-site-speed/">audio
+                        player and site speed guide</a>.</p>
+                <h2>Frequently asked questions</h2>
+                <h3>Will lazy-loading hurt SEO if a crawler can't see the audio content?</h3>
+                <p>No — lazy-loading the player element itself doesn't hide the surrounding text content a crawler
+                    indexes. Just make sure any transcript or caption text tied to the audio stays in the page's
+                    HTML rather than being loaded only inside the lazy-loaded player itself.</p>
+                <h3>Can I lazy-load a player that's added through a Shopify app block, or only a raw embed?</h3>
+                <p>It depends on whether the app gives you access to the underlying markup. A theme-embedded app
+                    block you can edit directly can use this pattern; a fully black-boxed app widget may not expose
+                    enough control — in that case, ask the app vendor directly whether lazy-loading is built in or
+                    configurable.</p>
+                <h3>Is this worth doing if I only have one audio player on one blog post?</h3>
+                <p>The speed impact scales with how many pages load the player and how heavy its unloaded script
+                    and media are — a single player on a single low-traffic post is a smaller win than one that
+                    loads sitewide. It's still a safe, low-effort change either way, with no real downside.</p>
+                <section class="section">
+                    <div class="band">
+                        <h2>Need a Shopify app?</h2>
+                        <p>Explore Accelerator Commerce apps or browse the documentation.</p>
+                        <div class="actions"><a class="btn" href="/apps/">Explore apps</a><a class="btn secondary"
+                                href="/docs/">Documentation</a></div>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+    <footer>
+        <div class="wrap footerrow">
+            <div>© 2019–2026 Accelerator Commerce</div>
+            <div class="footerlinks"><a href="/about.html">About</a><a href="/privacy.html">Privacy</a></div>
+        </div>
+    </footer>
+</body>
+
+</html>
