@@ -2,9 +2,35 @@
   // Public configuration only. Enable after deploying and testing the Worker.
   const settings = {siteKey:'', intro:'', paid:''};
   const form = document.querySelector('#brief');
+  if (new URLSearchParams(location.search).get('client') === 'agency') {
+    const agency = [...form.elements.client.options].find(option => option.value === 'Agency');
+    if (agency) agency.defaultSelected = true;
+    form.elements.client.value = 'Agency';
+  }
   const status = document.querySelector('#feedback');
   const button = form.querySelector('button');
-  const track = (name, intent) => window.gtag?.('event', name, {inquiry_type:intent});
+  const summary = document.getElementById('summary');
+  function updateSummary() {
+    const {client, intent, email, message} = form.elements;
+    summary.value = client.value + ' / ' + intent.value + '\nContact: ' + email.value + '\n\n' + message.value.trim();
+  }
+  form.addEventListener('input', updateSummary);
+  document.getElementById('manual').addEventListener('toggle', updateSummary);
+  document.getElementById('copy-brief').addEventListener('click', async () => {
+    updateSummary();
+    try {
+      await navigator.clipboard.writeText(summary.value);
+      status.textContent = 'Copied. Paste into your email and send to help@acceleratorcommerce.com.';
+    } catch {
+      summary.select();
+      status.textContent = 'Copy the selected text into your email.';
+    }
+  });
+  const track = (name, intent) => {
+    if (typeof window.gtag === 'function') window.gtag('event', name, {
+      inquiry_type:intent, client_type:form.elements.client.value
+    });
+  };
   for (const id of ['intro','paid']) {
     const link = document.getElementById(id);
     if (/^https:\/\/cal\.com\/[\w-]+\/[\w-]+\/?$/.test(settings[id])) {
@@ -44,9 +70,10 @@
         body:JSON.stringify({client,intent,email,message,fax,token}), signal:AbortSignal.timeout(25000)
       });
       if (response.status === 204) {
-        form.reset();
-        status.textContent = 'Request accepted. I’ll reply within 24 hours.';
         track('generate_lead', intent);
+        form.reset();
+        updateSummary();
+        status.textContent = 'Request accepted. I’ll reply within 24 hours.';
       } else {
         status.textContent = response.status === 429 ? 'Please wait a minute before retrying.' :
           'Unable to confirm delivery. Email help@acceleratorcommerce.com.';
@@ -66,6 +93,10 @@
     box.dataset.action = 'inquiry';
     const script = document.createElement('script');
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    script.onerror = () => {
+      status.textContent = 'Security check unavailable. Use the webmail option to copy your inquiry.';
+      document.getElementById('manual').open = true;
+    };
     document.head.append(script);
   }
   form.hidden = false;

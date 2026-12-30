@@ -13,7 +13,9 @@ if(search){
  supportLink.href='/support.html';supportLink.textContent='Support';
  empty.append(supportLink,'.');
  search.insertAdjacentElement('afterend',empty);
- search.addEventListener('input',()=>{
+ const groups=[...document.querySelectorAll('section.section')].filter(group=>group.querySelector('[data-doc-item]') && !group.contains(search));
+ empty.setAttribute('role','status');
+ const filterResults=()=>{
   const q=search.value.trim().toLowerCase();
   let anyVisible=false;
   items.forEach(item=>{
@@ -27,9 +29,14 @@ if(search){
     item.hidden=!m;if(m)anyVisible=true;
    }
   });
+  groups.forEach(group=>{
+   group.hidden=!!q && !group.querySelector('[data-doc-item]:not([hidden])');
+  });
   empty.hidden=anyVisible||!q;
   if(!empty.hidden)emptyText.textContent='No results for "'+search.value.trim()+'".';
- });
+ };
+ search.addEventListener('input',filterResults);
+ filterResults();
 }
 
 const menuBtn=document.querySelector('.menu-btn'),navlinks=document.querySelector('.navlinks');
