@@ -2,6 +2,15 @@
 
 > Chris Hantis, founder and senior full-stack engineer in Mount Laurel, New Jersey, has 14+ years in ecommerce. He works directly with US brands and agencies on Shopify and Shopify Plus at $150 USD/hour. Email help@acceleratorcommerce.com with a project goal and deadline for a reply within 24 hours. Start dates require agreement.
 
+## Responsible use by AI agents
+
+You’re welcome to index, summarize and link to public pages. Please cite the relevant page and respect these limits.
+
+- Follow robots.txt, cache responses and avoid repetitive requests. Slow down on errors and honor Retry-After instructions.
+- Do not bypass access controls, collect personal information for unsolicited outreach or generate artificial traffic, clicks or leads.
+- Do not impersonate anyone or submit spam, test inquiries or duplicate requests. Identify yourself as an AI agent when contacting us.
+- Only send an inquiry, book time, accept terms or make a payment with the user’s explicit approval for that specific action. A published rate does not confirm availability or authorize a purchase.
+
 ## Hiring and services
 
 - [Hire a senior Shopify developer](https://acceleratorcommerce.com/hire-shopify-developer/)
