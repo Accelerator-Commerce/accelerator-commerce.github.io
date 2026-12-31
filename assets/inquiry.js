@@ -1,6 +1,5 @@
 (() => {
-  // Public configuration only. Enable after deploying and testing the Worker.
-  const settings = {siteKey:'', intro:'', paid:''};
+  const settings = {intro:'', paid:''};
   const form = document.querySelector('#brief');
   if (new URLSearchParams(location.search).get('client') === 'agency') {
     const agency = [...form.elements.client.options].find(option => option.value === 'Agency');
@@ -43,61 +42,57 @@
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (button.disabled) return;
-    const fields = new FormData(form);
-    const {client, intent, email, message, fax} = Object.fromEntries(fields);
-    if (fax || message.trim().length < 10) {
+    const {client, intent, email, message, _honey} = Object.fromEntries(new FormData(form));
+    if (_honey) return;
+    if (message.trim().length < 10) {
       status.textContent = 'Please describe the project in at least 10 characters.';
-      return;
-    }
-    if (!settings.siteKey) {
-      const subject = encodeURIComponent(client + ' / ' + intent);
-      const body = encodeURIComponent('Contact: ' + email + '\n\n' + message.trim());
-      status.textContent = 'Send the draft in your email app. If it doesn’t open, copy your details to help@acceleratorcommerce.com.';
-      track('inquiry_draft', intent);
-      location.href = 'mailto:help@acceleratorcommerce.com?subject=' + subject + '&body=' + body;
-      return;
-    }
-    const token = fields.get('cf-turnstile-response');
-    if (!token) {
-      status.textContent = 'Complete the security check or email help@acceleratorcommerce.com.';
       return;
     }
     button.disabled = true;
     status.textContent = 'Sending…';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
+    let accepted = false;
     try {
-      const response = await fetch('/api/inquiry', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({client,intent,email,message,fax,token}), signal:AbortSignal.timeout(25000)
+      const response = await fetch('https://formsubmit.co/ajax/help@acceleratorcommerce.com', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json', Accept:'application/json'},
+        signal: controller.signal,
+        body: JSON.stringify({
+          client, intent, email: email.trim(), message: message.trim(), _honey,
+          _subject: 'Accelerator Commerce inquiry: ' + client + ' / ' + intent
+        })
       });
-      if (response.status === 204) {
+      if (response.status === 429) {
+        status.textContent = 'Please wait a minute before retrying or use the email option below.';
+        document.getElementById('manual').open = true;
+        return;
+      }
+      if (!response.ok) throw new Error('Request rejected');
+      const result = await response.json();
+      if ((result.success !== true && result.success !== 'true') ||
+          /activat|confirm your email/i.test(result.message || '')) {
+        throw new Error('Submission unconfirmed');
+      }
+      accepted = true;
+    } catch {
+      updateSummary();
+      document.getElementById('manual').open = true;
+      status.textContent = 'Unable to confirm submission. Your details are still here. You can email help@acceleratorcommerce.com directly.';
+    } finally {
+      clearTimeout(timer);
+      button.disabled = false;
+    }
+    if (accepted) {
+      status.textContent = 'Inquiry accepted. I’ll reply within 24 hours.';
+      try {
         track('generate_lead', intent);
+      } finally {
         form.reset();
         updateSummary();
-        status.textContent = 'Request accepted. I’ll reply within 24 hours.';
-      } else {
-        status.textContent = response.status === 429 ? 'Please wait a minute before retrying.' :
-          'Unable to confirm delivery. Email help@acceleratorcommerce.com.';
+        document.getElementById('manual').open = false;
       }
-    } catch {
-      status.textContent = 'Unable to confirm delivery. Email help@acceleratorcommerce.com.';
-    } finally {
-      button.disabled = false;
-      window.turnstile?.reset();
     }
   });
-  if (settings.siteKey) {
-    button.textContent = 'Send inquiry';
-    const box = document.querySelector('#challenge');
-    box.className = 'cf-turnstile';
-    box.dataset.sitekey = settings.siteKey;
-    box.dataset.action = 'inquiry';
-    const script = document.createElement('script');
-    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-    script.onerror = () => {
-      status.textContent = 'Security check unavailable. Use the webmail option to copy your inquiry.';
-      document.getElementById('manual').open = true;
-    };
-    document.head.append(script);
-  }
   form.hidden = false;
 })();
