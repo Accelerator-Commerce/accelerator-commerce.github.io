@@ -1,13 +1,10 @@
 # Agency intake
 
-Default mode prepares an email in the visitor's mail client. No form data goes to a server or GA4 event parameters. The public mailbox remains accessible to bots. Keep mailbox spam filtering on.
+The public form posts to FormSubmit via AJAX. The notification recipient is help@acceleratorcommerce.com. Project details and contact email go to FormSubmit. Analytics receives only the selected client and inquiry categories for accepted leads.
 
-## Optional direct submission
+After deployment, send a test inquiry from the published hiring page, confirm the FormSubmit activation email in the recipient inbox if prompted, then submit a second test and confirm delivery and reply address. Verify generate_lead in GA4 separately. API acceptance does not prove inbox delivery.
 
-1. Use a Cloudflare-proxied domain with the same canonical host shown in worker.mjs. Check the route and select an unused rate-limit namespace in wrangler.toml. Run node test.mjs in this folder. Tests mock external services.
-2. Configure a Turnstile widget restricted to acceleratorcommerce.com, verify a Resend sender domain and restrict the sending key. Set TURNSTILE_SECRET, RESEND_API_KEY and FROM (verified sender address) using Wrangler secrets in the Worker environment only. Never commit credentials.
-3. Deploy the Worker from this directory. Confirm the route and test in a controlled environment before adding the public widget siteKey to assets/inquiry.js. Review the privacy notice for the actual vendors and retention settings before activation.
-4. Verify rejected tokens, delivery to help@acceleratorcommerce.com and GA4 DebugView. Only HTTP 204 triggers generate_lead, indicating provider acceptance, not an executed contract. Limits are per IP per edge location, not a global quota. Monitor usage. Clear siteKey to revert to draft mode.
+The hidden _honey field and disabled submit button are lightweight checks. No custom CAPTCHA is required. If delivery fails, visitors can copy their details and email manually. The legacy Cloudflare Worker and its tests are inactive and independent of this form.
 
 ## Scheduling and payments
 
